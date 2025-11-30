@@ -1,0 +1,15 @@
+
+{% extends 'base.html'%}  <!-- quiero extender de la plantilla base -->
+{% load crispy_forms_tags %}
+{% block formularios_user %}
+
+<h2>Registro de usuario</h2>
+<form action="/registro/"method="post">
+    {% csrf_token %}
+    {{ form }}
+    {{ form|crispy }}
+    <button type="submit"class="btn btn-primary">Registrarse</button>
+    <a href="/"class="btn btn-link">ya tienes  una cuenta? Inicia sesion</a>
+
+</form>
+{% endblock formularios_user %}
